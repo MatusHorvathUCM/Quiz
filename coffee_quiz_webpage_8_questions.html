@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee Quiz — 8 Questions</title>
+  <style>
+    :root{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    body{background:#f7f8fb;color:#111;margin:0;padding:24px;display:flex;justify-content:center}
+    .card{width:100%;max-width:820px;background:white;border-radius:12px;box-shadow:0 6px 30px rgba(16,24,40,0.08);padding:28px}
+    h1{margin:0 0 6px;font-size:22px}
+    p.lead{margin:0 0 18px;color:#374151}
+    .question{margin:18px 0;padding:14px;border-radius:8px;background:#fbfdff;border:1px solid #eef2ff}
+    .q-title{font-weight:600;margin-bottom:8px}
+    .options label{display:block;margin:6px 0;padding:8px;border-radius:6px;cursor:pointer}
+    .options input{margin-right:10px}
+    .actions{display:flex;gap:8px;margin-top:18px}
+    button{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;background:#0ea5a4;color:white}
+    button.secondary{background:#64748b}
+    .result{margin-top:18px;padding:12px;border-radius:8px;background:#eef2ff}
+    .answer{margin-top:8px;padding:10px;border-radius:6px;background:#f8fafc;border-left:4px solid #60a5fa}
+    .correct{border-left-color:#10b981}
+    .wrong{border-left-color:#ef4444}
+    .small{font-size:13px;color:#374151}
+    footer{margin-top:18px;font-size:13px;color:#6b7280}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Coffee Quiz — 8 Questions</h1>
+    <p class="lead">Choose the best answer for each question. When you finish, click <strong>Submit</strong> to see your score and the correct answers.</p>
+
+    <form id="quiz">
+      <!-- Questions (8) -->
+
+      <div class="question" data-q="1">
+        <div class="q-title">1. Where did coffee originate?</div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="A"> A) Brazil</label>
+          <label><input type="radio" name="q1" value="B"> B) Ethiopia</label>
+          <label><input type="radio" name="q1" value="C"> C) India</label>
+          <label><input type="radio" name="q1" value="D"> D) Vietnam</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="2">
+        <div class="q-title">2. In which century did coffee arrive in Europe?</div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="A"> A) 15th century</label>
+          <label><input type="radio" name="q2" value="B"> B) 16th century</label>
+          <label><input type="radio" name="q2" value="C"> C) 17th century</label>
+          <label><input type="radio" name="q2" value="D"> D) 18th century</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="3">
+        <div class="q-title">3. What is the most popular type of coffee in the world?</div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="A"> A) Liberica</label>
+          <label><input type="radio" name="q3" value="B"> B) Robusta</label>
+          <label><input type="radio" name="q3" value="C"> C) Arabica</label>
+          <label><input type="radio" name="q3" value="D"> D) Excelsa</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="4">
+        <div class="q-title">4. Which of these is a characteristic of Arabica beans?</div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="A"> A) Small and round</label>
+          <label><input type="radio" name="q4" value="B"> B) Oval and elongated</label>
+          <label><input type="radio" name="q4" value="C"> C) Square</label>
+          <label><input type="radio" name="q4" value="D"> D) Heart-shaped</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="5">
+        <div class="q-title">5. Which country is NOT one of the largest Arabica producers?</div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="A"> A) Ethiopia</label>
+          <label><input type="radio" name="q5" value="B"> B) Brazil</label>
+          <label><input type="radio" name="q5" value="C"> C) Costa Rica</label>
+          <label><input type="radio" name="q5" value="D"> D) Vietnam</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="6">
+        <div class="q-title">6. What is a typical characteristic of Robusta coffee?</div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="A"> A) Low caffeine content</label>
+          <label><input type="radio" name="q6" value="B"> B) Mild and fruity taste</label>
+          <label><input type="radio" name="q6" value="C"> C) Higher bitterness and more caffeine</label>
+          <label><input type="radio" name="q6" value="D"> D) Grows only at high altitudes</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="7">
+        <div class="q-title">7. In the Wet (Washed) Process, what happens to bad or unripe cherries?</div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="A"> A) They are dried</label>
+          <label><input type="radio" name="q7" value="B"> B) They float and are removed</label>
+          <label><input type="radio" name="q7" value="C"> C) They are roasted</label>
+          <label><input type="radio" name="q7" value="D"> D) They are ground</label>
+        </div>
+      </div>
+
+      <div class="question" data-q="8">
+        <div class="q-title">8. What is one health benefit of drinking coffee in moderation?</div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="A"> A) Causes sleep problems</label>
+          <label><input type="radio" name="q8" value="B"> B) Improves concentration and alertness</label>
+          <label><input type="radio" name="q8" value="C"> C) Raises blood pressure</label>
+          <label><input type="radio" name="q8" value="D"> D) Causes addiction</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="submitBtn">Submit</button>
+        <button type="button" id="showAnswersBtn" class="secondary">Show correct answers</button>
+        <button type="button" id="resetBtn" class="secondary">Reset</button>
+      </div>
+
+    </form>
+
+    <div id="output" class="result" style="display:none"></div>
+
+    <footer>Built from your presentation content. Good luck!</footer>
+  </main>
+
+  <script>
+    const correct = {
+      q1: 'B',
+      q2: 'C',
+      q3: 'C',
+      q4: 'B',
+      q5: 'D',
+      q6: 'C',
+      q7: 'B',
+      q8: 'B'
+    };
+
+    const submitBtn = document.getElementById('submitBtn');
+    const showAnswersBtn = document.getElementById('showAnswersBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const output = document.getElementById('output');
+
+    function getAnswers() {
+      const form = document.getElementById('quiz');
+      const data = {};
+      for (let i = 1; i <= 8; i++) {
+        const name = 'q' + i;
+        const el = form.querySelector(`input[name="${name}"]:checked`);
+        data[name] = el ? el.value : null;
+      }
+      return data;
+    }
+
+    function showResult() {
+      const answers = getAnswers();
+      let score = 0;
+      let html = '<strong>Your results:</strong><br/>';
+      html += '<div class="small">Click "Show correct answers" to see explanations.</div>';
+
+      for (let i = 1; i <= 8; i++) {
+        const key = 'q' + i;
+        const user = answers[key];
+        const ok = correct[key];
+        if (user === ok) score++;
+      }
+
+      html += `<div style="margin-top:8px">Score: <strong>${score} / 8</strong></div>`;
+      output.innerHTML = html;
+      output.style.display = 'block';
+    }
+
+    function revealAnswers() {
+      const answers = getAnswers();
+      let html = '<strong>Correct answers & explanations:</strong>';
+      const map = {
+        A: 'A', B: 'B', C: 'C', D: 'D'
+      };
+
+      const explanations = {
+        q1: 'B) Ethiopia — coffee originated in Ethiopia (legend of Kaldi).',
+        q2: 'C) 17th century — coffee arrived in Europe in the 1600s.',
+        q3: 'C) Arabica — Arabica is the most widely produced coffee species (about 60–70%).',
+        q4: 'B) Oval and elongated — Arabica beans are usually elongated and oval.',
+        q5: 'D) Vietnam — Vietnam is a major Robusta producer, not primarily Arabica.',
+        q6: 'C) Higher bitterness and more caffeine — Robusta has higher caffeine and stronger taste.',
+        q7: 'B) They float and are removed — In the washed process unripe cherries float and are discarded.',
+        q8: 'B) Improves concentration and alertness — Moderate coffee consumption improves alertness.'
+      };
+
+      for (let i = 1; i <= 8; i++) {
+        const key = 'q' + i;
+        const user = answers[key];
+        const ok = correct[key];
+        const correctText = explanations[key];
+        const status = user === null ? 'No answer given' : (user === ok ? 'Correct' : 'Wrong');
+        const cls = (user === ok) ? 'answer correct' : 'answer wrong';
+        html += `<div class="${cls}"><strong>Q${i}:</strong> ${correctText} <br/><span class="small">Your answer: ${user || '-'} — ${status}</span></div>`;
+      }
+
+      output.innerHTML = html;
+      output.style.display = 'block';
+    }
+
+    submitBtn.addEventListener('click', showResult);
+    showAnswersBtn.addEventListener('click', revealAnswers);
+    resetBtn.addEventListener('click', () => {
+      document.getElementById('quiz').reset();
+      output.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
